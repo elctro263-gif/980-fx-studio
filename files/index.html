@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; img-src 'self' data: blob:; media-src 'self' blob: data:; style-src 'self' 'unsafe-inline'">
+<title>980 FX Studio</title>
+<link rel="stylesheet" href="eqq.css">
+</head>
+<body>
+<div id="wall" class="none"></div><div id="tint"></div>
+<div id="app">
+<header class="titlebar">
+  <div class="logo" data-tip="980 FX Studio — كل الحقوق محفوظة 980">980</div>
+  <nav class="nav" id="nav">
+    <button data-pg="home" class="active">Home</button>
+    <button data-pg="citizen">Citizen</button>
+    <button data-pg="sounds">Sounds</button>
+    <button data-pg="lab">Sound Lab</button>
+    <button data-pg="bloodfx">BloodFX</button>
+    <button data-pg="btex">BloodFx Texture</button>
+    <button data-pg="kill">Kill Effect</button>
+    <button data-pg="rpf">RPF Explorer</button>
+    <button data-pg="key">Change Key</button>
+  </nav>
+  <div class="winbtns"><button id="w-min" data-tip="تصغير">&#8212;</button><button id="w-max" data-tip="تكبير">&#9633;</button><button class="x" id="w-close" data-tip="إغلاق">&#215;</button></div>
+</header>
+<!-- ================= LICENSE GATE ================= -->
+<div id="gate" style="display:none">
+  <div class="gbox panel">
+    <div class="glogo">9<b>8</b>0</div>
+    <div class="ptitle" style="letter-spacing:4px;font-size:15px">FX STUDIO</div>
+    <div class="gtitle" id="g-title">License Required</div>
+    <div class="gmsg" id="g-msg">Enter your license key to unlock 980 FX Studio.</div>
+    <div class="lbl" style="margin-top:16px">Your Machine ID</div>
+    <div class="row"><div class="midbox" id="g-mid">-</div><button class="btn sm" id="g-copy" data-tip="انسخه وأرسله للي تشتري منه المفتاح">Copy</button></div>
+    <div class="lbl" style="margin-top:14px">License Key</div>
+    <textarea id="g-key" rows="3" spellcheck="false" placeholder="980-..."></textarea>
+    <button class="btn p lg full" id="g-act" style="margin-top:12px">ACTIVATE</button>
+    <div class="gerr" id="g-err"></div>
+    <div class="row" style="margin-top:14px"><span class="dim" style="font-size:11px">Send your Machine ID to the seller to get a key for this PC.</span><span class="grow"></span><button class="btn xs" id="g-owner" data-tip="للمالك بس: افتح ملف 980-owner.key">Owner Key</button></div>
+  </div>
+</div>
+<main>
+
+<!-- ================= HOME ================= -->
+<section class="page active" id="pg-home">
+  <div class="panel hero"><div class="big">9<b>8</b>0</div><div><div class="ptitle" style="letter-spacing:5px">FX STUDIO</div><div class="sub" style="margin-top:6px">Citizen · Sounds · Sound Lab · BloodFX · RPF Explorer — FiveM</div></div></div>
+  <div class="tiles" id="tiles"></div>
+</section>
+
+<!-- ================= CITIZEN ================= -->
+<section class="page" id="pg-citizen">
+  <div class="panel czhead">
+    <span class="ptitle">CITIZEN STUDIO</span>
+    <div class="seg small" id="cz-view" data-tip="LIVE 3D = تشوف السما وأنت تعدل · TABLE = كل القيم بجدول"><span data-v="live" class="on">LIVE 3D</span><span data-v="table">TABLE</span></div>
+    <span class="lbl">PRESET</span><select id="cz-preset" data-tip="ستايلات سما جاهزة (ألوان + صورة سحب)"></select>
+    <span class="lbl">TIMECYCLE</span><span class="pillbtn" id="cz-mode" data-tip="Manual = التعديل على الوقت المختار بس · All = على كل الأوقات">Manual</span>
+    <select id="cz-cycle" data-tip="ملف الجو والطقس اللي تعدل عليه"><option value="">No citizen loaded</option></select>
+    <span class="grow"></span>
+    <button class="btn" id="cz-import" data-tip="اختر مجلد citizen (أو مجلد FiveM.app) — يفتح ملفات الجو و skydome.ytd لحاله"><svg class="ico" viewBox="0 0 24 24" fill="currentColor"><path d="M3 6a2 2 0 012-2h4l2 2h8a2 2 0 012 2v10a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg>Import Citizen</button>
+    <button class="btn p" id="cz-download" data-tip="يطلع مجلد citizen كامل فيه كل ملفاتك المعدلة بنفس أماكنها"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 3v12M6 11l6 6 6-6M4 21h16"/></svg>Download Full Pack</button>
+    <button class="btn" id="cz-patch" data-tip="يطلع بس الملفات اللي تغيرت"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg>Export Patch</button>
+    <button class="btn" id="cz-reset" data-tip="يرجع كل شي مثل ما كان"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M3 12a9 9 0 103-6.7L3 8"/><path d="M3 3v5h5"/></svg>Reset</button>
+  </div>
+  <div id="cz-live">
+    <div class="czgrid">
+      <div class="panel vport" id="cz-vp">
+        <div class="vbar">
+          <button class="btn xs on" id="cv-clouds" data-tip="إظهار السحب"><svg class="ico" viewBox="0 0 24 24" fill="currentColor"><path d="M7 18a5 5 0 01-.9-9.9A6 6 0 0117.7 9 4.5 4.5 0 0117.5 18z"/></svg>Clouds</button>
+          <button class="btn xs on" id="cv-stars" data-tip="إظهار النجوم"><svg class="ico" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 21l1.6-7L2 9.2l7.1-.6z"/></svg>Stars</button>
+          <button class="btn xs on" id="cv-layers" data-tip="الصور اللي أضفتها فوق السحب تبين بالمعاينة">Layers</button>
+          <span class="lbl" style="margin:0 2px 0 6px">Green Fix</span><select id="cv-green" data-tip="اللعبة تقرأ السحب من قنوات الصورة: Auto يصلّح الصورة الملونة عشان تطلع باللعبة مثل ما تشوفها هني"><option value="auto">Auto</option><option value="on">On</option><option value="off">Off</option></select>
+          <span class="chiplbl" data-tip="اسحب بالماوس عشان تلف السما 360"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 010 18M12 3a14 14 0 000 18"/></svg>Sky Dome (360&deg;)</span>
+          <span class="grow"></span>
+          <button class="btn xs" id="cv-reset">Reset</button><button class="btn xs" id="cv-full" data-tip="ملء الشاشة"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+        </div>
+        <canvas id="cz-sky"></canvas>
+        <div class="vempty" id="cz-empty"><b>No citizen loaded</b><span>Click <b>Import Citizen</b> and choose your citizen folder (or FiveM.app)</span></div>
+      </div>
+      <div class="czside">
+        <div class="panel pad">
+          <div class="row"><span class="ptitle" style="font-size:12px">ATMOSPHERE</span><span class="grow"></span><span class="dim" style="font-size:10.5px;font-weight:800" id="cz-samples">0 SAMPLES</span></div>
+          <div class="g2" style="margin-top:12px"><div><div class="lbl">Region</div><select id="cz-region" style="width:100%"></select></div><div><div class="lbl">Sample</div><select id="cz-sample" style="width:100%"></select></div></div>
+          <label class="chk" style="margin-top:10px" data-tip="أي لون تغيره ينكتب في GLOBAL و URBAN مع بعض"><input type="checkbox" id="cz-sync" checked>Sync colour edits (GLOBAL + URBAN)</label>
+          <div class="row" style="margin-top:10px"><span class="lbl" style="margin:0">Cloud Intensity</span><span class="grow"></span><b class="mono" style="font-size:11px" id="cz-dens-v">-</b></div>
+          <input type="range" id="cz-dens" min="0" max="2" step="0.01" style="width:100%">
+          <div class="swg" id="cz-sw"></div>
+        </div>
+        <div class="panel pad">
+          <div class="row"><span class="ptitle" style="font-size:12px">TEXTURE EDITOR</span><span class="grow"></span><span class="lbl" style="margin:0">Target:</span><select id="ct-tex" style="max-width:190px" data-tip="الصورة اللي تعدلها من skydome.ytd"><option value="">Sky / Clouds Texture</option></select></div>
+          <div class="row" style="margin-top:10px;gap:6px"><label class="btn p sm" data-tip="تحط صورتك بدل صورة السحب كاملة"><svg class="ico" viewBox="0 0 24 24" fill="currentColor"><path d="M4 4h16v16H4zM7 15l3-4 3 3 2-2 3 3z"/></svg><span id="ct-replace-l">Replace Texture (Clouds Texture)</span><input type="file" id="ct-replace" accept="image/*" hidden></label><label class="btn sm" data-tip="تحط صورة فوق السحب وتحركها وتكبرها">+ Add Image Layer<input type="file" id="ct-add" accept="image/*" hidden></label></div>
+          <div class="row" style="margin-top:8px;gap:5px"><div class="seg small" id="ct-tool"><span data-v="paint">Paint</span><span data-v="move" class="on">Move</span><span data-v="brush">Brush</span><span data-v="eraser">Eraser</span><span data-v="crop">Crop</span></div><button class="btn xs" id="ct-undo" data-tip="تراجع">&#x21B6;</button><button class="btn xs" id="ct-redo" data-tip="إعادة">&#x21B7;</button></div>
+          <div class="row" style="margin-top:8px"><span class="lbl" style="margin:0">Color:</span><input type="color" id="ct-color" value="#ffffff"><span class="lbl" style="margin:0 0 0 12px">Size:</span><input type="range" id="ct-size" min="2" max="300" value="60" style="flex:1"></div>
+          <div class="row" style="margin-top:8px"><span class="lbl" style="margin:0">Canvas</span><span class="grow"></span><span class="mono" style="font-size:11px;font-weight:700" id="ct-dim">-</span></div>
+          <div class="chk2 tcan"><canvas id="ct-cv" width="512" height="512"></canvas><div class="vempty" id="ct-empty"><span>skydome.ytd opens here after <b>Import Citizen</b></span><button class="btn xs" id="ct-open" style="margin-top:8px">Open skydome.ytd</button></div></div>
+          <div id="ct-layers"></div>
+          <div class="row" style="margin-top:8px;gap:6px"><button class="btn xs" id="ct-reset" data-tip="يرجع الصورة الأصلية">Reset texture</button><span class="grow"></span><span class="dim" style="font-size:10.5px" id="ct-note"></span></div>
+        </div>
+      </div>
+    </div>
+    <div class="czfoot">Session Working Mode: Edits are non-destructive &bull; Download Full Pack outputs clean modified files</div>
+  </div>
+  <div id="cz-table" style="display:none">
+    <div class="panel pad row" style="gap:8px">
+      <span class="ptitle">Citizen Timecycle Studio</span><span class="chiplbl" id="cz-file">no file</span><span class="chiplbl" id="cz-tags">TAGS 0/11</span>
+      <span class="grow"></span>
+      <button class="btn p" id="cz-save" data-tip="يحفظ الملف مكانه ويتأكد إنه انكتب صح (ينحفظ نسخة .bak من الأصلي)">Save &amp; Verify XML</button>
+      <button class="btn" id="cz-open">Open XML</button><button class="btn" id="cz-detect" data-tip="يدور على مجلد FiveM في جهازك ويفتح ملفات الجو">Detect FiveM</button>
+    </div>
+    <div class="panel pad row" style="gap:10px;margin-top:-4px">
+      <div class="seg small" id="cz-tregion"><span class="dim" style="cursor:default">Region Presence</span><span data-v="GLOBAL">Global</span><span data-v="URBAN">Urban</span><span data-v="both" class="on">Global + Urban</span></div>
+      <span class="grow"></span><span class="diskv" id="cz-disk">Disk Verification<b>-</b></span>
+    </div>
+    <div class="notice" id="cz-notice" style="display:none"><b>Notice:</b> No standard timecycle sky tags were found in this XML file.</div>
+    <div class="panel"><table class="cz-table"><thead><tr><th>Region Presence</th><th>Pick</th><th>Hex Code</th><th>Color</th><th>RGB / Numeric Values</th><th>PARAMETER NAME</th></tr></thead><tbody id="cz-rows"></tbody></table></div>
+  </div>
+</section>
+
+<!-- ================= SOUNDS ================= -->
+<section class="page" id="pg-sounds">
+  <div class="panel pad">
+    <div class="h" style="text-transform:none;font-size:14px;margin-bottom:10px">OpenIV / Sounds Folder Path</div>
+    <div class="row"><input type="text" class="path grow" id="sd-out" placeholder="C:\Users\...\Desktop\sounds"><button class="btn" id="sd-browse">Browse</button><button class="btn" id="sd-open">Open</button><button class="btn" id="sd-paste">Paste</button><button class="btn" id="sd-save">SAVE</button><button class="btn" id="sd-diag">تقرير تشخيص</button></div>
+  </div>
+  <div class="panel profiles" id="sd-profiles"></div>
+  <div class="snd-grid">
+    <div class="panel pad" style="min-height:420px">
+      <div class="row" style="margin-bottom:10px"><div class="h" style="text-transform:none;font-size:13px">Multi-Track Audio Editor</div><span class="grow"></span><select id="sd-other" style="padding:4px 8px;font-size:11px" data-tip="سلاح ثاني غير اللي فوق"></select></div>
+      <div id="sd-tracks"></div>
+      <label class="addtrk" id="sd-add">+ Add Audio Track<input type="file" accept="audio/*,video/*" multiple hidden id="sd-file"></label>
+      <button class="btn p full lg" id="sd-playall">&#9654;&nbsp; PLAY ALL TRACKS</button>
+    </div>
+    <div class="panel pad">
+      <div class="h">Audio Settings</div>
+      <div class="setl"><span>Speed &amp; Pitch (Natural Slowdown)</span><b id="sd-speed-v"></b></div><input type="range" id="sd-speed" min="0.5" max="2" step="0.01" value="1">
+      <div class="setl"><span>Master Volume</span><b id="sd-vol-v"></b></div><input type="range" id="sd-vol" min="0" max="2" step="0.01" value="1">
+      <div class="setl"><span>Echo</span><b id="sd-echo-v"></b></div><input type="range" id="sd-echo" min="0" max="1" step="0.01" value="0">
+      <div class="setl"><span>Sub-Bass Boost (Low-Shelf EQ)</span><b id="sd-bass-v"></b></div><input type="range" id="sd-bass" min="0" max="12" step="0.1" value="0">
+      <div class="aopts"><div class="h" style="font-size:11.5px">Audio Options</div><div class="g"><span>Channels: <b id="sd-ch">—</b></span><span>Sample Rate: <b id="sd-rate">—</b></span><span>Sub-Bass: <b id="sd-sb">OFF</b></span><span>Cinema Echo: <b id="sd-ce">OFF</b></span></div></div>
+      <div class="g2" style="margin-top:12px"><button class="btn p lg" id="sd-replace" data-tip="يطلع WEAPONS_PLAYER.rpf و RESIDENT.rpf جاهزة فيها صوتك داخل المجلد">REPLACE SOUNDS</button><button class="btn lg" id="sd-zip" data-tip="نفس الملفات الجاهزة بس داخل ZIP">Download ZIP</button></div>
+      <div class="log" id="sd-log" style="margin-top:12px"></div>
+    </div>
+  </div>
+  <div class="panel pad">
+    <div class="row"><span class="ptitle" style="font-size:16px">Replace OAC</span><span class="grow"></span><button class="btn p lg" id="sd-oac" data-tip="يحط ملفات .awc المعدلة (نفس اللي يسويه OpenIV) داخل مجلد الساوند">REPLACE OAC</button><button class="btn lg" id="sd-oaczip" data-tip="ملفات .awc المعدلة داخل ZIP">Download ZIP</button></div>
+    <div class="oac"><div><div class="cap">Modified Sound</div><div class="li" id="oac-sound">—</div></div><div><div class="cap">Target Archives</div><div class="li" id="oac-arch">—</div></div><div><div class="cap">OpenIV Sound Folder</div><div class="li" id="oac-dir">—</div></div></div>
+  </div>
+</section>
+
+<!-- ================= SOUND LAB ================= -->
+<section class="page" id="pg-lab">
+  <div class="panel labhead"><div class="ic"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></div><div><div class="ptitle" style="font-size:16px">Sound Lab</div><div class="sub">Audio Pack Modifier, Stream Extractor &amp; Batch Audio Library</div></div><span class="grow"></span><div class="seg" id="lab-mode"><span data-v="mod" class="on">Pack Modifier</span><span data-v="lib">Batch Audio Library</span></div></div>
+  <div id="lab-mod">
+    <div class="panel pad">
+      <div class="row" style="margin-bottom:10px"><span class="h">Import Sound Pack</span><span class="chiplbl blue" id="lab-wc">No session</span><span class="grow"></span><span class="dim" style="font-size:10.5px">Folder or .rpf archive</span></div>
+      <div class="row"><input type="text" class="path grow" id="lab-path" placeholder="Select or paste pack directory or .rpf archive path..."><button class="btn sm" id="lab-bf">Browse Folder</button><button class="btn sm" id="lab-br">Browse RPF</button><button class="btn p" id="lab-load">LOAD PACK</button></div>
+    </div>
+    <div class="found4" id="lab-found"></div>
+    <div class="mods3" id="lab-cards"></div>
+    <div class="panel pad" style="margin-top:14px">
+      <div class="row"><span class="h">Session Actions</span><span class="chiplbl" id="lab-pending">Pending: No modifications selected (Keep all)</span><span class="grow"></span><button class="btn p" id="lab-apply">APPLY CHANGES</button><button class="btn sm" id="lab-undo">Undo</button><button class="btn sm" id="lab-redo">Redo</button><button class="btn sm" id="lab-reset">Reset</button><button class="btn p" id="lab-export">EXPORT</button><button class="btn" id="lab-zip" data-tip="نفس الملفات الجاهزة داخل ZIP">DOWNLOAD ZIP</button></div>
+      <div class="row" style="margin-top:12px"><span class="dim" style="font-size:10.5px;font-weight:800">OUTPUT:</span><input type="text" class="path grow" id="lab-out"><button class="btn sm" id="lab-ob">Browse</button><button class="btn sm" id="lab-oo">Open Folder</button></div>
+      <div class="row" style="margin-top:14px"><span class="dim" style="font-size:10.5px;font-weight:800">CHANGE HISTORY LOG</span><span class="grow"></span><span class="dim" style="font-size:10.5px" id="lab-snaps">0 snapshots</span></div>
+      <div id="lab-hist"><div class="empty" style="padding:16px">No session active. Load a sound pack to start.</div></div>
+    </div>
+  </div>
+  <div id="lab-lib" style="display:none">
+    <div class="panel pad row"><span class="h">Batch Workspace</span><span class="chiplbl" id="lib-n">0 Packs Loaded</span><span class="grow"></span><button class="btn sm" id="lib-addrpf">+ Add RPF</button><button class="btn sm" id="lib-addfolder">+ Add Folder</button><button class="btn sm" id="lib-clear">Clear All</button></div>
+    <div id="lib-chips"></div>
+    <div class="panel">
+      <div class="pad row" style="border-bottom:1px solid var(--edge)"><div class="seg small" id="lib-type"><span data-v="all" class="on">All</span><span data-v="heavy">Heavy</span><span data-v="mk2">MK2</span><span data-v="head">Headshot</span><span data-v="reload">Reload</span></div><select id="lib-pack" style="padding:6px 10px"><option value="">All Packs</option></select><input type="text" id="lib-q" placeholder="Search library..." style="padding:6px 10px"><label class="chk"><input type="checkbox" id="lib-selonly">Selected Only</label><span class="grow"></span><button class="btn sm" id="lib-selall">Select All Visible</button></div>
+      <table class="ltable"><thead><tr><th style="width:30px"><input type="checkbox" id="lib-all"></th><th>Sound</th><th style="width:110px">Type</th><th style="width:170px">Duration</th><th style="width:60px">Previ...</th><th style="width:100px">Download</th></tr></thead><tbody id="lib-rows"></tbody></table>
+      <div class="empty" id="lib-empty">No sound packs loaded. Click + Add RPF or + Add Folder.</div>
+    </div>
+    <div class="panel pad row"><span class="dim" style="font-size:10.5px;font-weight:800">EXPORT FOLDER:</span><input type="text" class="path grow" id="lib-out"><button class="btn sm" id="lib-ob">Browse</button><button class="btn sm" id="lib-oo">Open Folder</button><label class="chk"><input type="checkbox" id="lib-zip">Export as .ZIP</label><button class="btn p" id="lib-exsel">EXPORT SELECTED ( 0 )</button><button class="btn" id="lib-exall">Export All Sounds</button></div>
+  </div>
+</section>
+
+<!-- ================= BLOODFX ================= -->
+<section class="page" id="pg-bloodfx">
+  <div class="panel labhead"><div class="ic"><svg class="ico" viewBox="0 0 24 24" fill="#fff"><path d="M12 2s7 8 7 13a7 7 0 01-14 0c0-5 7-13 7-13z"/></svg></div><div><div class="ptitle" style="font-size:16px">BloodFX Studio</div><div class="sub">Particle effect for every hit (bloodfx.dat) &mdash; and an editor for the effect itself</div></div><span class="grow"></span><div class="seg" id="bx-mode"><span data-v="quick" class="on" data-tip="تكتب اسم البارتكل وتطلع bloodfx.dat (مثل EQQ)">BloodFX Studio</span><span data-v="pro" data-tip="تعدل الإيفكت نفسه طبقة طبقة: صوره، ألوانه، حجمه">Effect Editor</span></div></div>
+  <div class="bpro" id="bx-pro" style="display:none">
+    <div class="panel pad">
+      <div class="row"><div class="seg small" id="bp-tabs" style="flex-wrap:wrap"></div><span class="grow"></span><span class="dim mono" style="font-size:11px" id="bp-info"></span></div>
+      <div class="dim mono" style="font-size:11px;margin:8px 0 6px" id="bp-name"></div>
+      <div class="duo"><div class="screen chk2"><canvas id="bp-before" style="height:300px"></canvas><span class="lab">Before</span></div><div class="screen chk2"><canvas id="bp-after" style="height:300px"></canvas><span class="lab red">After</span></div></div>
+      <div class="row" style="margin:12px 0 6px"><span class="lbl" style="margin:0" data-tip="الفريمات اللي داخل الصورة تنعرض وحدة وحدة بنفس ترتيب اللعبة">Frames (as the game plays them)</span><span class="grow"></span><button class="btn xs" id="bp-play">Pause</button></div>
+      <div class="duo"><div class="screen" style="background:#070203"><canvas id="bp-fb" style="height:200px"></canvas><span class="lab">Before</span></div><div class="screen" style="background:#070203"><canvas id="bp-fa" style="height:200px"></canvas><span class="lab red">After</span></div></div>
+      <p class="hint">Preview = the real texture from core.ypt &times; the layer colour &times; your tint &mdash; the same numbers that are written into the pack.</p>
+      <div class="lbl" style="margin-top:12px" data-tip="الصور اللي بتنكتب داخل core.ypt">Textures written into the pack</div>
+      <div class="sheets" id="sheets"></div>
+    </div>
+    <div class="bside">
+      <div class="bsec"><div class="bh"><b>1 &middot; Effect</b><small>Any particle &mdash; blood or anything else</small></div>
+        <div class="picker"><div class="big-select" id="fx-pick" data-tip="اختر أي بارتكل من الكور (دم أو أي شي ثاني)"><b id="fx-name"></b><span>&#9662;</span></div><div class="menu" id="fx-menu"><input type="text" id="fx-search" placeholder="Search particle..."></div></div>
+        <div class="opt" id="fx-quick"></div>
+        <div class="field" data-tip="وين يطلع: الراس بس، الجسم بس، أو أي مكان تضربه"><label>Where</label><div class="ctl"><div class="seg small" id="b-where"><span data-v="head">Head</span><span data-v="body">Body</span><span data-v="all">Everywhere</span></div></div></div>
+        <div class="field" data-tip="حجم الإيفكت كامل داخل اللعبة"><label>Size (whole effect)</label><div class="ctl"><input type="range" id="b-size"><span class="val" id="b-size-v"></span></div></div>
+      </div>
+      <div class="bsec"><div class="bh"><b>2 &middot; Layers</b><small id="ly-sub">what this effect is made of</small></div><div id="bl-list"></div><div id="bl-edit" style="margin-top:10px"></div></div>
+      <div class="bsec"><div class="bh"><b>3 &middot; Blood splat</b><small>Decals on walls &amp; ground (bloodfx.dat)</small></div>
+        <div class="field" data-tip="لون بقعة الدم على الجدار والأرض"><label>Colour</label><div class="ctl"><input type="color" id="d-color" value="#320000"></div></div>
+        <div class="field" data-tip="حجم البقعة"><label>Splat size</label><div class="ctl"><input type="range" id="d-size"><span class="val" id="d-size-v"></span></div></div>
+        <div class="field" data-tip="كم ثانية تبقى البقعة قبل ما تختفي"><label>Splat life</label><div class="ctl"><input type="range" id="d-life"><span class="val" id="d-life-v"></span></div></div>
+        <div class="field" data-tip="تشغيل / إطفاء بقع الدم كلها"><label>Splats on</label><div class="ctl"><label class="swl"><input type="checkbox" id="d-on" checked><span></span></label></div></div>
+      </div>
+      <div class="bsec">
+        <div class="field"><label>Pack name</label><div class="ctl"><input type="text" id="pk-name" value="980-Blood" style="width:100%"></div></div>
+        <div class="row-btns"><button class="btn p lg" id="pk-build" data-tip="يطلّع ملف .rpf (حطه في mods) و bloodfx.dat (حطه في citizen/common/data/effects)">BUILD PACK</button><button class="btn" id="pk-test" data-tip="ملف تجربة: كل طبقة بلون مختلف عشان تعرف كل وحدة وين تطلع باللعبة">Test pack</button></div>
+        <div class="st-line" id="pk-status"></div>
+        <div class="row-btns"><button class="btn sm" id="ypt-open" data-tip="تعدّل على الكور حقك بدل الكور الأصلي">Use my own core.ypt / .rpf</button><button class="btn sm" id="bfx-open">Use my own bloodfx.dat</button></div>
+        <div class="filebadge" id="ypt-file"></div><div class="filebadge" id="bfx-file"></div>
+        <div class="field"><label>Show code</label><div class="ctl"><label class="swl"><input type="checkbox" id="b-showcode"><span></span></label></div></div>
+        <pre class="codebox" id="b-codebox" style="display:none"></pre>
+      </div>
+    </div>
+  </div>
+  <div class="bfx" id="bx-quick">
+    <div class="panel pad">
+      <div class="row" style="margin-bottom:16px"><span class="ptitle" style="font-size:15px;letter-spacing:1px">BLOODFX STUDIO</span><span class="chiplbl red">980</span></div>
+      <div class="panel pad" style="margin:0;background:rgba(0,0,0,.12)">
+        <div class="row" style="margin-bottom:8px"><span class="lbl" style="margin:0">Particle Effect Identifier</span><span class="grow"></span><button class="btn xs" id="bx-paste">PASTE</button><button class="btn xs" id="bx-clear">CLEAR</button></div>
+        <input type="text" class="big" id="bx-fx" list="bx-list" spellcheck="false" placeholder="blood_headshot" data-tip="اسم البارتكل (من الكور) اللي يطلع لما تطلق"><datalist id="bx-list"></datalist>
+        <div class="row" style="margin-top:12px"><span class="lbl" style="margin:0">Where</span><div class="seg small" id="bx-where" data-tip="وين يطلع: الراس بس، الجسم بس، أو أي مكان"><span data-v="head" class="on">Head</span><span data-v="body">Body</span><span data-v="all">Everywhere</span></div><span class="grow"></span><span class="dim" style="font-size:11px" id="bx-check"></span></div>
+      </div>
+      <div class="bfxcols">
+        <div class="panel pad" style="background:rgba(0,0,0,.12)"><div class="lbl">Author Signature</div><input type="text" id="bx-author" value="980" style="width:100%"></div>
+        <div class="panel pad" style="background:rgba(0,0,0,.12)"><div class="lbl">Output Filename</div><input type="text" id="bx-name" value="bloodfx.dat" style="width:100%" class="mono"></div>
+      </div>
+      <button class="btn p full lg" id="bx-download" style="margin-top:16px">DOWNLOAD BLOODFX.DAT</button>
+      <div class="bfxcols" style="margin-top:10px"><button class="btn" id="bx-copy">COPY CODE</button><button class="btn" id="bx-reset">RESET DEFAULT</button></div>
+      <div class="row" style="margin-top:12px"><button class="btn sm" id="bx-open" data-tip="استخدم bloodfx.dat حقك كأساس">Use my bloodfx.dat</button><span class="filebadge" id="bx-base"></span></div>
+    </div>
+</div>
+</section>
+
+<!-- ================= RPF EXPLORER ================= -->
+<section class="page" id="pg-btex"><div class="panel czhead"><div class="ic" style="width:40px;height:40px"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="M21 15l-5-5L5 21"/></svg></div><div><div class="ptitle" style="font-size:14px;letter-spacing:.6px">BLOODFX TEXTURE STUDIO</div><div class="row" style="gap:6px;margin-top:3px"><span class="chiplbl" id="tx-file">No package loaded</span><span class="chiplbl" id="tx-count">0 Textures</span><select id="tx-container" style="display:none;padding:3px 8px;font-size:11px"></select></div></div><span class="grow"></span><button class="btn" id="tx-folder" data-tip="اختر مجلد وتطلع لك كل الملفات اللي فيه">Browse Folder</button><button class="btn" id="tx-import" data-tip="افتح ملف .rpf أو .ypt أو .ytd">Import Files</button><button class="btn" id="tx-tracer" data-tip="يروح لصور التريسر (خط الطلقة)">Tracer</button><button class="btn p" id="tx-save" data-tip="يحفظ الباك كامل مع تعديلاتك">Save Pack</button><button class="btn" id="tx-resetall" data-tip="يرجّع كل الصور الأصلية">Reset All</button></div><div class="panel empty" id="tx-empty" style="min-height:420px"><div><b>No BloodFX Package Loaded</b>Select a BloodFX package file (.ypt, .rpf, .ytd) or choose a directory<div class="row" style="justify-content:center;margin-top:12px"><button class="btn p" id="tx-import2">Import Files</button><button class="btn" id="tx-folder2">Browse Folder</button></div><div id="tx-folderlist" style="margin-top:12px;text-align:left;max-width:640px"></div></div></div><div class="tx-grid" id="tx-ui" style="display:none"><div class="panel tx-main"><div class="tx-head"><span class="mono" style="font-weight:700" id="tx-name"></span><span class="chiplbl" id="tx-dim"></span><span class="chiplbl" id="tx-fmt"></span><span class="chiplbl blue" id="tx-active">Active: Base Texture</span></div><div class="tx-head" style="border:0;padding-bottom:0"><button class="btn sm" id="tx-fit">Fit</button><button class="btn sm" id="tx-100">100%</button><button class="btn sm" id="tx-zin">+</button><button class="btn sm" id="tx-zout">-</button><span class="cap mono" id="tx-zoom">100%</span><div class="seg small" id="tx-bg"><span data-v="dark" class="on">Dark</span><span data-v="light">Light</span><span data-v="black">Black</span><span data-v="white">White</span></div><div class="seg small" id="tx-ch"><span data-v="rgba" class="on" data-tip="الصورة كاملة">RGBA</span><span data-v="rgb" data-tip="الألوان بدون الشفافية">RGB</span><span data-v="alpha" data-tip="الشفافية بس">Alpha</span><span data-v="split" data-tip="نص ألوان ونص شفافية">Split</span></div><button class="btn sm" id="tx-aboost" data-tip="يوضّح الأجزاء الشفافة عشان تشوفها">Alpha Boost</button></div><div class="tx-view dark" id="tx-view"><canvas id="tx-cv"></canvas></div><div class="tx-tabs" id="tx-tabs"><span data-v="tf">Transform &amp; Layout</span><span data-v="col" class="on">Color &amp; Presets</span><span data-v="atlas">Atlas Multi-Frame</span></div><div class="tx-panel" id="tx-p-tf" style="display:none"><div class="row"><button class="btn sm" id="tf-fit" data-tip="الطبقة تدخل كاملة داخل الصورة">Fit</button><button class="btn sm" id="tf-fill" data-tip="الطبقة تغطي الصورة كاملة">Fill</button><button class="btn sm" id="tf-center">Center</button><button class="btn sm" id="tf-reset">Reset</button><button class="btn sm" id="tf-r90">90°</button><button class="btn sm" id="tf-fx">Flip X</button><button class="btn sm" id="tf-fy">Flip Y</button><label class="chk" style="margin-left:auto"><input type="checkbox" id="tf-lock" checked>Lock ratio</label></div><div class="sliders" style="grid-template-columns:repeat(5,1fr)"><div class="sl"><label>Offset X</label><span class="v" id="tf-x-v"></span><input type="range" id="tf-x" min="-1" max="1" step="0.001"></div><div class="sl"><label>Offset Y</label><span class="v" id="tf-y-v"></span><input type="range" id="tf-y" min="-1" max="1" step="0.001"></div><div class="sl"><label>Scale</label><span class="v" id="tf-s-v"></span><input type="range" id="tf-s" min="0.05" max="4" step="0.01"></div><div class="sl"><label>Rotate</label><span class="v" id="tf-r-v"></span><input type="range" id="tf-r" min="-180" max="180" step="1"></div><div class="sl"><label>Opacity</label><span class="v" id="tf-o-v"></span><input type="range" id="tf-o" min="0" max="1" step="0.01"></div></div></div><div class="tx-panel" id="tx-p-col"><div class="row"><button class="btn sm" data-pre="deep">Deep Blood</button><button class="btn sm" data-pre="crimson">Crimson</button><button class="btn sm" data-pre="gore">Dark Gore</button><button class="btn sm" data-pre="mono">Monochrome</button><button class="btn sm" data-pre="inv">Invert Alpha</button><span class="cap" style="margin-left:8px">Color Tint:</span><input type="color" id="cl-tint" value="#ffffff"><label class="chk"><input type="checkbox" id="cl-tinton">on</label><button class="btn sm" id="cl-reset">Reset Colors</button></div><div class="sliders"><div class="sl"><label>Hue</label><span class="v" id="cl-h-v"></span><input type="range" id="cl-h" min="-180" max="180" step="1"></div><div class="sl"><label>Saturation</label><span class="v" id="cl-s-v"></span><input type="range" id="cl-s" min="0" max="3" step="0.01"></div><div class="sl"><label>Brightness</label><span class="v" id="cl-b-v"></span><input type="range" id="cl-b" min="-1" max="1" step="0.01"></div><div class="sl"><label>Contrast</label><span class="v" id="cl-c-v"></span><input type="range" id="cl-c" min="-1" max="1" step="0.01"></div><div class="sl"><label>Alpha Mul</label><span class="v" id="cl-a-v"></span><input type="range" id="cl-a" min="0" max="3" step="0.01"></div></div></div><div class="tx-panel" id="tx-p-atlas" style="display:none"><div class="row"><span class="sub" data-tip="بعض الصور فيها أكثر من فريم (مثل البلود). هنا تحط صورتك داخل كل فريم">Many particle textures are sheets of frames. Put the selected layer inside every frame:</span></div><div class="row" style="margin-top:8px"><span class="cap">Cols</span><input type="number" id="at-c" min="1" max="32" value="1" style="width:70px"><span class="cap">Rows</span><input type="number" id="at-r" min="1" max="32" value="1" style="width:70px"><button class="btn sm" id="at-detect" data-tip="الأداة تحسب عدد الفريمات بنفسها">Auto detect</button><label class="chk"><input type="checkbox" id="at-on">Apply layer to every frame</label><label class="chk"><input type="checkbox" id="at-grid" checked>Show grid</label><label class="chk" data-tip="الصورة تكبر وتختفي مع الفريمات مثل الأنميشن"><input type="checkbox" id="at-anim">Animate (grow + fade)</label></div></div><div class="tx-foot"><label class="btn" data-tip="تضيف صورة كطبقة فوق الصورة">Import Image<input type="file" id="tx-img" accept="image/*" hidden></label><label class="btn" data-tip="تحط صورتك بدل الصورة كاملة">Replace with Image<input type="file" id="tx-replimg" accept="image/*" hidden></label><button class="btn p" id="tx-apply" data-tip="يكتب النتيجة داخل الصورة في الباك">Apply to Texture</button><button class="btn" id="tx-reset">Reset</button><button class="btn" id="tx-undo">Undo</button><button class="btn" id="tx-redo">Redo</button><span class="grow"></span><button class="btn" id="tx-png">Export PNG</button><button class="btn" id="tx-dds">DDS</button></div></div><div class="tx-side"><div class="panel tx-list"><div class="row"><span class="ptitle" style="font-size:12px">Package Textures</span><span class="grow"></span><span class="sub" id="tx-shown"></span></div><input type="text" id="tx-q" placeholder="  Search texture name..." style="margin-top:8px"><div class="seg small" id="tx-filter" style="margin-top:8px"><span data-v="all" class="on">All</span><span data-v="tracer">Tracers</span><span data-v="decal">Decals</span><span data-v="smoke">Smoke</span><span data-v="blood">Blood</span><span data-v="mod">Mod (0)</span></div><div class="tx-thumbs" id="tx-thumbs"></div></div><div class="panel layers"><div class="row"><span class="ptitle" style="font-size:12px">≋ Layers</span><span class="chiplbl" id="ly-count">1 Layer</span><span class="grow"></span><label class="btn sm">+ Add<input type="file" id="ly-add" accept="image/*" hidden></label><button class="btn sm" id="ly-dup">Duplicate</button><button class="btn sm" id="ly-up">▲</button><button class="btn sm" id="ly-down">▼</button><button class="btn sm danger" id="ly-del">×</button></div><div id="ly-list"></div></div></div></div></section>
+<section class="page" id="pg-kill">
+  <div class="panel czhead">
+    <span class="ptitle">KILL EFFECT</span><span class="chiplbl red">LIVE</span>
+    <span class="lbl">PRESET</span><select id="k-preset" data-tip="شكل جاهز للكيل - ينكتب في الفلتر نفسه"></select>
+    <span class="lbl">FILTER</span><select id="tc-mod" data-tip="الفلتر اللي يشتغل لما تقتل (hud_def_desat_cold_kill)"></select>
+    <span class="chiplbl" id="tc-file">-</span><span class="dim" style="font-size:11px;font-weight:700" id="tc-state"></span>
+    <span class="grow"></span>
+    <button class="btn" id="tc-open" data-tip="افتح timecycle_mods حقك (أو يفتح لحاله من Import Citizen)">Open timecycle_mods</button>
+    <button class="btn p" id="tc-save" data-tip="يحفظ مكان الملف نفسه ويتأكد (ينحفظ .bak من الأصلي)">Save &amp; Verify</button>
+    <button class="btn" id="tc-saveas" data-tip="يحفظ نسخة في مكان تختاره">Download</button>
+    <button class="btn" id="k-reset" data-tip="يرجع الفلتر مثل ما كان">Reset</button>
+  </div>
+  <div class="czgrid">
+    <div class="panel vport" id="k-vp">
+      <div class="vbar">
+        <div class="seg small" id="k-view"><span data-v="after" class="on">After</span><span data-v="split" data-tip="اسحب الخط عشان تقارن">Split</span><span data-v="before">Before</span></div>
+        <button class="btn xs p" id="k-flash" data-tip="يشغل الكيل مثل اللعبة (يدخل ويطلع)">Test Kill</button>
+        <span class="lbl" style="margin:0 2px 0 6px">Scene</span>
+        <select id="k-src" data-tip="الصورة اللي يتجرب عليها الفلتر"><option value="game">Game Shot</option><option value="night">Game Shot (Night)</option><option value="live">Live Sky (Citizen)</option><option value="mine">My Screenshot...</option></select>
+        <span class="grow"></span><button class="btn xs" id="k-full" data-tip="ملء الشاشة"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+      </div>
+      <canvas id="k-cv"></canvas>
+    </div>
+    <div class="czside">
+      <div class="panel pad">
+        <div class="row" style="margin-bottom:6px"><span class="ptitle" style="font-size:12px">SCREEN EFFECT</span><span class="grow"></span><span class="dim" style="font-size:10.5px">every value is written into the filter</span></div>
+        <div id="k-form"></div>
+        <details id="k-more"><summary>More settings</summary><div id="k-form2"></div></details>
+      </div>
+      <div class="panel pad">
+        <div class="field" style="margin:0"><label>Show code</label><div class="ctl"><label class="swl"><input type="checkbox" id="k-showcode"><span></span></label></div></div>
+        <div id="k-codewrap" style="display:none"><textarea class="raw" id="k-code" spellcheck="false" style="height:240px"></textarea><div class="row-btns"><button class="btn sm" id="k-code-apply">Apply code</button></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="czfoot">Preview = the game screenshot with your filter run through the same steps as the game (colour, exposure, glow, tonemap, edges)</div>
+</section>
+
+<section class="page" id="pg-rpf">
+  <div class="rpfw">
+    <div class="panel pad row"><span class="ptitle" style="font-size:17px">RPF Explorer</span><span class="grow"></span><button class="btn" id="rx-open">Open RPF</button></div>
+    <div class="panel pad">
+      <div class="row"><input type="text" class="path grow" id="rx-path" placeholder="Enter or paste .rpf path, or click Open RPF..."><button class="btn" id="rx-change">Change File</button></div>
+      <div class="row" style="margin-top:10px"><div class="crumbs grow" id="rx-crumbs">Path: <a>Root</a></div><button class="btn sm" id="rx-all"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v3h16v-3"/></svg> Extract All</button></div>
+    </div>
+    <div class="panel">
+      <table class="rtable"><thead><tr><th data-k="name">NAME &#9650;</th><th data-k="type">TYPE</th><th data-k="size">SIZE</th></tr></thead><tbody id="rx-rows"></tbody></table>
+      <div class="empty" id="rx-empty"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="1.5"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/><path d="M3 17l9 5 9-5"/></svg><b>No RPF Archive Loaded</b><span class="dim">Click [ Open RPF ] above to explore any GTA V / FiveM packfile</span></div>
+      <div class="foot"><span id="rx-items">0 items</span><span id="rx-bytes">0 bytes</span></div>
+    </div>
+  </div>
+</section>
+<section class="page" id="pg-key">
+  <div class="panel czhead"><span class="ptitle">CHANGE KEY</span><span class="chiplbl" id="k2-badge">-</span><span class="grow"></span><span class="dim" style="font-size:11px;font-weight:700" id="k2-ver"></span></div>
+  <div class="keygrid">
+    <div class="panel pad">
+      <div class="ptitle" style="font-size:12px">LICENSE</div>
+      <div class="kstat" id="k2-stat"></div>
+      <div class="lbl" style="margin-top:14px">Machine ID</div>
+      <div class="row"><div class="midbox" id="k2-mid">-</div><button class="btn sm" id="k2-copy">Copy</button></div>
+      <div class="lbl" style="margin-top:14px">Change Key</div>
+      <textarea id="k2-key" rows="3" spellcheck="false" placeholder="980-..."></textarea>
+      <div class="row" style="margin-top:10px;gap:8px"><button class="btn p" id="k2-act">Activate</button><button class="btn danger" id="k2-remove" data-tip="يشيل المفتاح من هالجهاز">Remove License</button></div>
+      <div class="gerr" id="k2-err"></div>
+      <div class="lbl" style="margin-top:18px">Updates</div>
+      <div class="row" style="gap:8px"><span id="k2-upd" class="dim" style="font-size:12px">-</span><span class="grow"></span><button class="btn sm" id="k2-check">Check for updates</button></div>
+      <div class="updbar" id="k2-bar"><i></i></div>
+      <div class="row" style="margin-top:16px"><span class="grow"></span><button class="btn xs" id="k2-ownerbtn" data-tip="للمالك بس">Owner key</button></div>
+    </div>
+    <div class="panel pad" id="k2-owner" style="display:none">
+      <div class="row"><span class="ptitle" style="font-size:12px">OWNER &middot; LICENSE MAKER</span><span class="grow"></span><button class="btn xs" id="o-load" data-tip="افتح ملف 980-owner.key عشان تطلع مفاتيح">Load Owner Key</button><button class="btn xs" id="o-off" style="display:none">Unload</button></div>
+      <div id="o-locked" class="dim" style="font-size:12px;margin-top:12px">Only the owner can make keys. Load your <b>980-owner.key</b> file (never send it to anyone).</div>
+      <div id="o-panel" style="display:none">
+        <div class="g2" style="margin-top:12px">
+          <div><div class="lbl">Customer Machine ID</div><div class="row" style="gap:6px"><input type="text" id="o-mid" placeholder="XXXX-XXXX-XXXX-XXXX" style="flex:1;font-family:var(--mono)"><button class="btn xs" id="o-this" data-tip="جهازك أنت">This PC</button></div></div>
+          <div><div class="lbl">Duration</div><select id="o-dur" style="width:100%"><option value="24">1 Day</option><option value="72">3 Days</option><option value="168">7 Days</option><option value="720" selected>30 Days</option><option value="2160">90 Days</option><option value="4320">180 Days</option><option value="8760">365 Days</option><option value="0">Lifetime</option></select></div>
+        </div>
+        <div class="g2" style="margin-top:10px">
+          <div><div class="lbl">Customer (name / Discord)</div><input type="text" id="o-note" placeholder="for your list only" style="width:100%"></div>
+          <div><div class="lbl">Lock</div><label class="chk" data-tip="المفتاح يشتغل بس على جهاز صاحب الـ Machine ID"><input type="checkbox" id="o-lock" checked>Only this customer's PC</label></div>
+        </div>
+        <button class="btn p lg full" id="o-make" style="margin-top:12px">GENERATE KEY</button>
+        <div class="row" style="margin-top:10px;gap:6px"><textarea id="o-out" rows="3" readonly spellcheck="false" style="flex:1" placeholder="the new key shows here"></textarea><button class="btn sm" id="o-copy">Copy</button></div>
+        <div class="row" style="margin-top:14px"><span class="lbl" style="margin:0">Keys you made</span><span class="grow"></span><button class="btn xs" id="o-export" data-tip="يحفظ قائمة المفاتيح (CSV) و bans.json">Export list</button></div>
+        <div class="klog"><table><thead><tr><th>Date</th><th>Customer</th><th>Machine</th><th>Time</th><th>Key ID</th><th></th></tr></thead><tbody id="o-log"></tbody></table></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+</main>
+</div>
+
+<!-- YPT / YTD viewer -->
+<div class="ov" id="yv"><div class="dwin ypt">
+  <div class="top"><div><div class="row" style="gap:8px"><b style="font-size:17px" id="yv-name">core.ypt</b><span class="chiplbl" id="yv-kind">YPT</span></div><div class="mono dim" style="font-size:11px;margin-top:4px" id="yv-path"></div></div><span class="grow"></span><button class="btn" id="yv-extract"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v3h16v-3"/></svg> Extract File</button><button class="btn sm" id="yv-close">&#215;</button></div>
+  <div class="top" style="padding:10px 16px"><span class="btn sm on" style="pointer-events:none">Textures &amp; Visual Assets <span class="chiplbl" id="yv-count" style="padding:1px 6px">0</span></span></div>
+  <div class="body" id="yv-body">
+    <div class="list"><div style="padding:10px"><input type="text" id="yv-q" placeholder="Search textures..." style="width:100%"></div><div class="items" id="yv-items"></div></div>
+    <div style="display:flex;flex-direction:column;min-height:0">
+      <div style="padding:12px 16px;border-bottom:1px solid rgba(255,255,255,.08)"><div class="row" style="gap:8px"><b id="yv-tname">—</b><span class="chiplbl" id="yv-tdim"></span></div>
+        <div class="row" style="margin-top:10px;gap:8px"><button class="btn sm edit" id="yv-edit">Edit Texture</button><button class="btn sm" id="yv-replace">Replace Texture</button><button class="btn sm" id="yv-png">Export PNG</button><button class="btn sm" id="yv-dds">Export DDS</button></div></div>
+      <div class="chk2" style="flex:1;position:relative;overflow:hidden"><canvas id="yv-cv" style="position:absolute;inset:0;width:100%;height:100%"></canvas></div>
+    </div>
+  </div>
+  <div id="yv-load" style="flex:1;display:none;align-items:center;justify-content:center;flex-direction:column;gap:12px"><div class="spin"></div><b>Reading &amp; Decrypting Entry...</b><span class="dim" style="font-size:11px">Decompressing resource structures</span></div>
+</div></div>
+
+<!-- texture editor -->
+<div class="ov" id="ed"><div class="dwin ed">
+  <div class="top"><button class="btn sm" id="ed-back">Back</button><b style="font-size:15px" id="ed-name"></b><span class="chiplbl" id="ed-dim"></span><span class="chiplbl" id="ed-fmt"></span><span class="chiplbl red" style="padding:2px 8px">RGBA</span><span class="grow"></span><button class="btn p" id="ed-save">Save to YPT</button><button class="btn" id="ed-png">Save As PNG</button><button class="btn sm" id="ed-x" style="border:0;background:none">&#215;</button></div>
+  <div class="main">
+    <div class="tools" id="ed-tools"></div>
+    <div class="stage chk2" id="ed-stage"><canvas id="ed-cv"></canvas></div>
+    <div class="side">
+      <div class="tabs" id="ed-tabs"><span data-v="shape">Shape &amp; Pos</span><span data-v="adj">Adjustments</span><span data-v="layers" class="on" id="ed-tab-layers">Layers (1)</span></div>
+      <div class="pane" id="ed-pane"></div>
+    </div>
+  </div>
+  <div class="status"><span>Cursor: <b id="ed-cur">X: -, Y: -</b> &nbsp; Color: <b id="ed-col">-</b> <span id="ed-sw" style="display:inline-block;width:10px;height:10px;vertical-align:-1px;border:1px solid #555"></span></span><span>Wheel: Zoom | Drag: Move | Eyedropper: Sample Color | Del: Delete Layer</span></div>
+</div></div>
+
+<div id="tip"></div>
+<div id="toast"></div>
+<script src="lib/dxt.js"></script>
+<script src="lib/bloodfx.js"></script>
+<script src="lib/recolor.js"></script>
+<script src="lib/timecycle.js"></script>
+<script src="lib/weather.js"></script>
+<script src="js/core.js"></script>
+<script src="lib/ort/ort.wasm.min.js"></script>
+<script src="js/rembg.js"></script>
+<script src="js/home.js"></script>
+<script src="js/sky3d.js"></script>
+<script src="js/citizen.js"></script>
+<script src="js/kill.js"></script>
+<script src="js/sounds.js"></script>
+<script src="js/soundlab.js"></script>
+<script src="js/bloodfx.js"></script>
+<script src="js/bloodpro.js"></script>
+<script src="js/texture.js"></script>
+<script src="js/editor.js"></script>
+<script src="js/rpf.js"></script>
+<script src="js/license.js"></script>
+<script src="js/boot.js"></script>
+</body>
+</html>

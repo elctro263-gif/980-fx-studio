@@ -1,0 +1,204 @@
+{
+ "version": "8.1.0",
+ "date": "2026-12-12T16:03:49.634Z",
+ "notes": "980 FX Studio 8.1.0 - first version with automatic updates",
+ "minShell": 1,
+ "files": [
+  {
+   "p": "boot.js",
+   "size": 1263,
+   "sha256": "2e470d1f2e88832773632392defad7d37fb60aa7b469d1be829b5fb27928b277"
+  },
+  {
+   "p": "main.js",
+   "size": 69856,
+   "sha256": "deb577524e34fffe31165ea3af793ed7f34c30cf5c61735539b1912853f53bd8"
+  },
+  {
+   "p": "preload.js",
+   "size": 1603,
+   "sha256": "5cf594522ac1232312b0c067f1746ac56ae02781cf00f85d94859fcce422026a"
+  },
+  {
+   "p": "index.html",
+   "size": 50470,
+   "sha256": "6c418fa4e5b455b72b947475e0a2e1495def5f944c2d5caa2a778eaf285b09c6"
+  },
+  {
+   "p": "eqq.css",
+   "size": 36872,
+   "sha256": "86d53bd6fd57aeb45140b496df045c6c627c5408afda76be320359258476d896"
+  },
+  {
+   "p": "package.json",
+   "size": 159,
+   "sha256": "ff20e85c9f1870531d0e565132a94d9b227fbdb61507530d1603c92ce73d87c3"
+  },
+  {
+   "p": "icon.png",
+   "size": 46748,
+   "sha256": "e3ab3c990ea35286b56fa697beb101629a091789d1876fa1d66c79a94c5ad359"
+  },
+  {
+   "p": "js/bloodfx.js",
+   "size": 3630,
+   "sha256": "1745a33516d2d1152eca0e1a217a881e1fca7822cb55995ff252991b17da7b27"
+  },
+  {
+   "p": "js/bloodpro.js",
+   "size": 28355,
+   "sha256": "92468a5d992de7ca1d6178b28065bc122bb91ea5695593cd88f34e28c7463942"
+  },
+  {
+   "p": "js/boot.js",
+   "size": 599,
+   "sha256": "a60f5f857962628deed0757c0baa1e0ca3524c0d920b612c1990b68548680c01"
+  },
+  {
+   "p": "js/citizen.js",
+   "size": 34102,
+   "sha256": "7e68be296b4301a3352eb7eacfc28c0f71b3772181df1f60939cca211cd070bd"
+  },
+  {
+   "p": "js/core.js",
+   "size": 6487,
+   "sha256": "0d6ff54799034f4969db5c4a055944dc054feda635794386d687da49d11456af"
+  },
+  {
+   "p": "js/editor.js",
+   "size": 32029,
+   "sha256": "5e8b436ebb2607e0f9952770a07a856185daafe04f21d07af11d5fb10b70d8bb"
+  },
+  {
+   "p": "js/home.js",
+   "size": 938,
+   "sha256": "ffa2b7363a6eecc6a5bab06e7995cce7b45d6d72da42e22eed135eafc4457032"
+  },
+  {
+   "p": "js/kill.js",
+   "size": 22817,
+   "sha256": "dd737a4e2072d2ee2d7d47fa453ea3ffe42fbf546bde5bf3b1decca779950546"
+  },
+  {
+   "p": "js/license.js",
+   "size": 8817,
+   "sha256": "5ddbd6b1d34fc0bb9aa065231686c09c9d974e0626d29b0e1d1c6135ba24889e"
+  },
+  {
+   "p": "js/rembg.js",
+   "size": 10043,
+   "sha256": "bba8cd5d1da05c8f364c2c28fea390e0f30bf05d36bd8036f5b06dffc98f9811"
+  },
+  {
+   "p": "js/rpf.js",
+   "size": 10194,
+   "sha256": "5ab43e3ddaf0a30ace54dc0fa8942fb692e23af84cef27ed3264a9456337f024"
+  },
+  {
+   "p": "js/sky3d.js",
+   "size": 9558,
+   "sha256": "74be51089aa47a2ac43ea1bb8752e1a2463eabfb459c5ae6d298a117a6f92125"
+  },
+  {
+   "p": "js/soundlab.js",
+   "size": 19622,
+   "sha256": "bdc840dcc1d87c91f271d62c7bcf9fc7a17083312aa684853defd36bcd6a378b"
+  },
+  {
+   "p": "js/sounds.js",
+   "size": 16958,
+   "sha256": "d6a2fb487331e49daedc9296625f3925fca4be6c5990f55a405f697d472fc423"
+  },
+  {
+   "p": "js/texture.js",
+   "size": 25043,
+   "sha256": "b2cd6487736aead25cc790608fbba667e2ebaea296b9609d98e5ea74e18c6639"
+  },
+  {
+   "p": "lib/arc.js",
+   "size": 6434,
+   "sha256": "e6071ad384736eb1e2fe280c0ea3c17c73dc36d154fe298bf1496dd21a695d28"
+  },
+  {
+   "p": "lib/awc.js",
+   "size": 4586,
+   "sha256": "4907d335f831f90a3b58b0b5d0205a1fdb171c7467d770b72c8f59c8cc0971b8"
+  },
+  {
+   "p": "lib/bloodfx.js",
+   "size": 2093,
+   "sha256": "6804fbdba94a176992ae31946581ce768d4261021d13c353e91f155b4e41ddc9"
+  },
+  {
+   "p": "lib/dxt.js",
+   "size": 8900,
+   "sha256": "6d453b5f791906e52a3b13ea7c0b6490633602dd47ddb69a6a5ec762afa54854"
+  },
+  {
+   "p": "lib/fmt.js",
+   "size": 3835,
+   "sha256": "12d3173ca04250fb24b395b81a48bfdfb163c19133eefabba479b99f60320c66"
+  },
+  {
+   "p": "lib/license.js",
+   "size": 20691,
+   "sha256": "436e1795eea8e45cbbd38615fbad7fc3a9e6b839552f0fc17c64b474a3b3e621"
+  },
+  {
+   "p": "lib/ort/ort-wasm-simd-threaded.mjs",
+   "size": 24738,
+   "sha256": "30ed0b5cd1182ede931fea448afb567d4dc705ec957af09f108a2be5f770dac3"
+  },
+  {
+   "p": "lib/ort/ort-wasm-simd-threaded.wasm",
+   "size": 14848852,
+   "sha256": "4b884c203b0fa48d057be3332c65513ff85aa3c5bddd6946acc0fab7ecda001d"
+  },
+  {
+   "p": "lib/ort/ort.wasm.min.js",
+   "size": 53796,
+   "sha256": "b8a78c408c40da65fdc8ba0846f7b2948e92a4c6d6b23cc8e4165e428ad95443"
+  },
+  {
+   "p": "lib/recolor.js",
+   "size": 3130,
+   "sha256": "900897e10e22df550d7ee215f42f84160050ed1f9fb1dd0f6bc14daad30a6b15"
+  },
+  {
+   "p": "lib/rpf.js",
+   "size": 5531,
+   "sha256": "35cc5d9f3ec3980bda24b1f02952a302e2a1bfe6a9623d949f2968c3be8a9942"
+  },
+  {
+   "p": "lib/sounddb.js",
+   "size": 5545,
+   "sha256": "67d966db8f4d8cecf3968ccdb079c761fc27e1893f70f3878b9112de667d2ba1"
+  },
+  {
+   "p": "lib/splat.js",
+   "size": 3896,
+   "sha256": "aeafd1821c8967027bd415bde6b628466a40a81fb336924a30dc3ac2de697e22"
+  },
+  {
+   "p": "lib/timecycle.js",
+   "size": 1906,
+   "sha256": "df7ef95a8cc638c640b020957a6c13a2d18b6c08556979765065eec1c4a85ceb"
+  },
+  {
+   "p": "lib/updater.js",
+   "size": 12603,
+   "sha256": "1828a56a06b99dee77691f6a212e3902984aa49d2e77dbafd1837a15159cc01e"
+  },
+  {
+   "p": "lib/weather.js",
+   "size": 3475,
+   "sha256": "50711debc4bce156cbf903979e47b449634ae7b6be4f11c1a7d15750e3e766c5"
+  },
+  {
+   "p": "lib/ypt.js",
+   "size": 9341,
+   "sha256": "41b67e93a15e76ebb72e8e76a401c3ccb2e927a84d239931ffc6b5382a201176"
+  }
+ ],
+ "bans": []
+}

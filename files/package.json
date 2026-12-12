@@ -1,0 +1,8 @@
+{
+  "name": "fx980-studio",
+  "productName": "980 FX Studio",
+  "version": "8.1.0",
+  "description": "980 FX Studio",
+  "author": "980",
+  "main": "boot.js"
+}
