@@ -1,7 +1,7 @@
 {
- "version": "8.1.1",
- "date": "2026-12-12T16:38:27.193Z",
- "notes": "Instant key stop",
+ "version": "8.1.2",
+ "date": "2026-12-12T16:43:28.200Z",
+ "notes": "Instant key stop; updates read from the newest commit",
  "minShell": 1,
  "files": [
   {
@@ -11,8 +11,8 @@
   },
   {
    "p": "main.js",
-   "size": 74341,
-   "sha256": "20fa5476987f9d5ddab3e1aa4d956fad6ff53da913423c6a9403e767f1fc68ee"
+   "size": 74009,
+   "sha256": "11f480447f468971f1046c57eb7afc4a9350be6e72e6762264ccc97451b6eeaf"
   },
   {
    "p": "preload.js",
@@ -32,7 +32,7 @@
   {
    "p": "package.json",
    "size": 159,
-   "sha256": "629fa8ca1799c4143e7c01ffcaa5ad3bbeace15176aaaf08829c33450ef9edc2"
+   "sha256": "37f10727a255b26ff5351e2151b2dc07cdaa7514bf246fd66a8ce2e2a6946abb"
   },
   {
    "p": "icon.png",
@@ -141,13 +141,13 @@
   },
   {
    "p": "lib/keystop.js",
-   "size": 22675,
-   "sha256": "8a2b65e7e433a3ba0e59040b35fac9330eff59688d083690788db545f90f8c95"
+   "size": 22753,
+   "sha256": "b8cd32cd8a04824e3c2dec94c0d9fa1316d47f93fb3bdd10175141d49b2cce28"
   },
   {
    "p": "lib/license.js",
-   "size": 21992,
-   "sha256": "7c5961c745e52daa4efe6b96a5e7dace0dc8da9e84329cc6a4a76d4b6fe5a325"
+   "size": 22275,
+   "sha256": "383e8f99244c6c7466cbb7e58fdba4d274a6c6f7de1d2f420e9e8980eae2c40b"
   },
   {
    "p": "lib/ort/ort-wasm-simd-threaded.mjs",
@@ -191,8 +191,8 @@
   },
   {
    "p": "lib/updater.js",
-   "size": 11738,
-   "sha256": "ab1af08731a191ceed3d1df7fbb164f594d62acc2ab2f89dc182089cf485b30b"
+   "size": 13333,
+   "sha256": "4e83358d377657f17818a73599850de9f8f83599260f3b4cbf10e023a2acc0da"
   },
   {
    "p": "lib/weather.js",
