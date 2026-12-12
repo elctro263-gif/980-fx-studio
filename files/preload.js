@@ -6,12 +6,13 @@ const names = ['win', 'open-file', 'pick-path', 'read-path', 'pick-folder', 'sav
   'cz-scan', 'cz-save', 'cz-export', 'cz-install', 'fivem-citizen', 'scan-files', 'wallpaper', 'copy-text', 'detect-fivem', 'write-file', 'write-files', 'arc-write',
   'snd-list', 'snd-wav', 'snd-build', 'snd-import', 'snd-clear-pack', 'snd-extract',
   'ypt-load', 'ypt-load-default', 'ypt-top', 'ypt-effects', 'ypt-colours', 'clip', 'clip-list', 'pack-build',
-  'lic-status', 'lic-activate', 'lic-remove', 'lic-owner', 'lic-owner-off', 'lic-make', 'lic-log', 'lic-ban', 'lic-bans', 'lic-export', 'app-info', 'upd-status', 'upd-check'];
+  'lic-status', 'lic-activate', 'lic-remove', 'lic-owner', 'lic-owner-off', 'lic-make', 'lic-log', 'lic-ban', 'lic-bans', 'lic-export', 'ks-status', 'ks-connect', 'ks-disconnect', 'ks-stop', 'ks-resume', 'ks-how', 'app-info', 'upd-status', 'upd-check'];
 const api = {};
 for (const n of names) api[n.replace(/-(\w)/g, (m, c) => c.toUpperCase())] = call(n);
 api.onProgress = (fn) => ipcRenderer.on('progress', (e, d) => fn(d));
 api.onBounds = (fn) => ipcRenderer.on('win-bounds', (e, d) => fn(d));
 api.onWinState = (fn) => ipcRenderer.on('win-state', (e, d) => fn(d));
 api.onLicLock = (fn) => ipcRenderer.on('lic-lock', (e, d) => fn(d));
+api.onLicOk = (fn) => ipcRenderer.on('lic-ok', (e, d) => fn(d));
 api.onUpdate = (fn) => ipcRenderer.on('upd', (e, d) => fn(d));
 contextBridge.exposeInMainWorld('api', api);

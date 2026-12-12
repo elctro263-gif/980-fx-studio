@@ -1,7 +1,7 @@
 {
- "version": "8.1.0",
- "date": "2026-12-12T16:03:49.634Z",
- "notes": "980 FX Studio 8.1.0 - first version with automatic updates",
+ "version": "8.1.1",
+ "date": "2026-12-12T16:38:27.193Z",
+ "notes": "Instant key stop",
  "minShell": 1,
  "files": [
   {
@@ -11,28 +11,28 @@
   },
   {
    "p": "main.js",
-   "size": 69856,
-   "sha256": "deb577524e34fffe31165ea3af793ed7f34c30cf5c61735539b1912853f53bd8"
+   "size": 74341,
+   "sha256": "20fa5476987f9d5ddab3e1aa4d956fad6ff53da913423c6a9403e767f1fc68ee"
   },
   {
    "p": "preload.js",
-   "size": 1603,
-   "sha256": "5cf594522ac1232312b0c067f1746ac56ae02781cf00f85d94859fcce422026a"
+   "size": 1746,
+   "sha256": "1145beb743739014ecb7443c453e4e8af50087015264096c7835f09e55993f18"
   },
   {
    "p": "index.html",
-   "size": 50470,
-   "sha256": "6c418fa4e5b455b72b947475e0a2e1495def5f944c2d5caa2a778eaf285b09c6"
+   "size": 52171,
+   "sha256": "3745a78f25a7e29632c84511bee9d543dd398b0a3374fb23205e43f898ba5470"
   },
   {
    "p": "eqq.css",
-   "size": 36872,
-   "sha256": "86d53bd6fd57aeb45140b496df045c6c627c5408afda76be320359258476d896"
+   "size": 37340,
+   "sha256": "18b2052867e305ef70c17969fbae660aa84c6f295c71869bd742d8f87ec65082"
   },
   {
    "p": "package.json",
    "size": 159,
-   "sha256": "ff20e85c9f1870531d0e565132a94d9b227fbdb61507530d1603c92ce73d87c3"
+   "sha256": "629fa8ca1799c4143e7c01ffcaa5ad3bbeace15176aaaf08829c33450ef9edc2"
   },
   {
    "p": "icon.png",
@@ -51,8 +51,8 @@
   },
   {
    "p": "js/boot.js",
-   "size": 599,
-   "sha256": "a60f5f857962628deed0757c0baa1e0ca3524c0d920b612c1990b68548680c01"
+   "size": 626,
+   "sha256": "aa556e0022cbfc7ecbcd55137cf9e2026bd88e156386cda1177c063411a3390e"
   },
   {
    "p": "js/citizen.js",
@@ -81,8 +81,8 @@
   },
   {
    "p": "js/license.js",
-   "size": 8817,
-   "sha256": "5ddbd6b1d34fc0bb9aa065231686c09c9d974e0626d29b0e1d1c6135ba24889e"
+   "size": 12650,
+   "sha256": "3f0c0b007837381416a5a9241bece48d980f00100dbaffe607284fd1807bfdce"
   },
   {
    "p": "js/rembg.js",
@@ -140,9 +140,14 @@
    "sha256": "12d3173ca04250fb24b395b81a48bfdfb163c19133eefabba479b99f60320c66"
   },
   {
+   "p": "lib/keystop.js",
+   "size": 22675,
+   "sha256": "8a2b65e7e433a3ba0e59040b35fac9330eff59688d083690788db545f90f8c95"
+  },
+  {
    "p": "lib/license.js",
-   "size": 20691,
-   "sha256": "436e1795eea8e45cbbd38615fbad7fc3a9e6b839552f0fc17c64b474a3b3e621"
+   "size": 21992,
+   "sha256": "7c5961c745e52daa4efe6b96a5e7dace0dc8da9e84329cc6a4a76d4b6fe5a325"
   },
   {
    "p": "lib/ort/ort-wasm-simd-threaded.mjs",
@@ -186,8 +191,8 @@
   },
   {
    "p": "lib/updater.js",
-   "size": 12603,
-   "sha256": "1828a56a06b99dee77691f6a212e3902984aa49d2e77dbafd1837a15159cc01e"
+   "size": 11738,
+   "sha256": "ab1af08731a191ceed3d1df7fbb164f594d62acc2ab2f89dc182089cf485b30b"
   },
   {
    "p": "lib/weather.js",

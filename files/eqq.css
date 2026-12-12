@@ -53,9 +53,9 @@ main{flex:1;min-height:0;overflow:auto;margin-top:14px;padding-right:2px}
 .btn:disabled,.btn.dis{opacity:.4;pointer-events:none}
 .btn.danger{color:#ff6b73}.btn.danger:hover{background:#c42b1c;color:#fff}
 .btn.full{width:100%}
-input[type=text],input[type=number],select,textarea{background:rgba(0,0,0,.28);color:#fff;border:1px solid var(--edge);border-radius:8px;padding:9px 12px;font:600 12.5px var(--font);outline:none}
+input[type=text],input[type=password],input[type=number],select,textarea{background:rgba(0,0,0,.28);color:#fff;border:1px solid var(--edge);border-radius:8px;padding:9px 12px;font:600 12.5px var(--font);outline:none}
 input.mono,input.path{font-family:var(--mono);font-size:12.5px}
-input[type=text]:focus,input[type=number]:focus,select:focus,textarea:focus{border-color:#ff4b55;box-shadow:0 0 0 3px rgba(224,20,31,.18)}
+input[type=text]:focus,input[type=password]:focus,input[type=number]:focus,select:focus,textarea:focus{border-color:#ff4b55;box-shadow:0 0 0 3px rgba(224,20,31,.18)}
 select option{background:#2a0508}
 input[type=range]{-webkit-appearance:none;width:100%;height:5px;border-radius:5px;background:rgba(0,0,0,.35);outline:none}
 input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 0 0 3px rgba(224,20,31,.5),0 0 10px var(--redglow);cursor:pointer}
@@ -387,6 +387,10 @@ details summary{cursor:pointer;color:var(--sub);margin:10px 0;font-weight:800}
 .kstat .big.ok{color:#7ee0a5}.kstat .big.bad{color:#ff7a82}
 .updbar{height:5px;border-radius:4px;background:rgba(255,255,255,.08);margin-top:8px;overflow:hidden;display:none}
 .updbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ff3b45,#ff9aa0)}
+.kstop{margin-top:14px;padding:12px;border-radius:10px;border:1px solid rgba(255,90,100,.32);background:rgba(224,20,31,.07)}
+.schips{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:8px}
+.schip{display:inline-flex;align-items:center;gap:6px;padding:3px 4px 3px 9px;border-radius:7px;border:1px solid rgba(255,90,100,.45);background:rgba(224,20,31,.14)}
+.schip b{font:700 11px var(--mono);color:#ffb3b8}
 .klog{max-height:330px;overflow:auto;margin-top:8px;border:1px solid var(--edge);border-radius:10px}
 .klog table{width:100%;border-collapse:collapse;font-size:11.5px}
 .klog th{position:sticky;top:0;background:rgba(40,5,8,.95);text-align:left;padding:8px;font-weight:800;color:var(--dim)}
